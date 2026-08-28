@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Kalkulator Sederhana</title>
+</head>
+<body>
+<h3>Kalkulator Sederhana</h3>
+<input id="n1" type="number">
+<input id="n2" type="number">
+
+<br><br>
+<button onclick="hitung('+')">Tambah</button>
+<button onclick="hitung('-')">Kurang</button>
+<button onclick="hitung('*')">Kali</button>
+<button onclick="hitung('/')">Bagi</button>
+
+<p id="hasil">Hasil: </p>
+
+<script>
+    function hitung(operator) {
+        const n1 = parseFloat(document.getElementById('n1').value);
+        const n2 = parseFloat(document.getElementById('n2').value);
+        let hasil;
+
+        if (isNaN(n1) || isNaN(n2)) {
+            document.getElementById('hasil').innerText = "Hasil: Masukkan kedua angka!";
+            return;
+        }
+
+        switch (operator) {
+            case '+':
+                hasil = n1 + n2;
+                break;
+            case '-':
+                hasil = n1 - n2;
+                break;
+            case '*':
+                hasil = n1 * n2;
+                break;
+            case '/':
+                hasil = n2 !== 0 ? n1 / n2 : "Tidak bisa dibagi dengan 0";
+                break;
+        }
+
+        document.getElementById('hasil').innerText = "Hasil: " + hasil;
+    }
+</script>
+</body>
+</html>
